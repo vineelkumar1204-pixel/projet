@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Montserrat&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    background: linear-gradient(to bottom,#f8cdda,#fbd3e9);
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* sections */
+.section {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* cinematic transitions */
+.hidden {
+    opacity:0;
+    pointer-events:none;
+    transform:scale(0.95);
+    transition:all 0.6s ease;
+}
+
+.active {
+    opacity:1;
+    pointer-events:auto;
+    transform:scale(1);
+}
+
+/* headings */
+h1,h2 {
+    font-family:'Great Vibes',cursive;
+}
+
+/* message */
+.message {
+    font-family:'Playfair Display',serif;
+    line-height:1.8;
+    max-width:90%;
+}
+
+/* buttons */
+button {
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(45deg,#ff758c,#ff7eb3);
+    color:white;
+    margin:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+/* no button */
+.no {
+    position:absolute;
+    background: linear-gradient(45deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+/* typewriter */
+.typewriter {
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:2px solid rgba(255,255,255,0.7);
+    animation:typing 4s steps(40,end), blink 0.8s infinite;
+}
+
+@keyframes typing {
+    from { width:0; }
+    to { width:100%; }
+}
+
+@keyframes blink {
+    50% { border-color:transparent; }
+}
+
+/* hearts */
+.heart {
+    position:absolute;
+    font-size:18px;
+    animation:float 6s linear forwards;
+}
+
+@keyframes float {
+    0% { transform:translateY(100vh); opacity:1; }
+    100% { transform:translateY(-120vh); opacity:0; }
+}
+
+/* butterflies */
+.butterfly {
+    position:absolute;
+    font-size:22px;
+    animation:fly 8s linear forwards;
+}
+
+@keyframes fly {
+    0% { transform:translate(0,100vh); }
+    100% { transform:translate(50px,-120vh); }
+}
+
+/* heart beat */
+#heartReveal h1 {
+    animation:heartBeat 1s infinite alternate;
+}
+
+@keyframes heartBeat {
+    from { transform:scale(1); }
+    to { transform:scale(1.3); }
+}
+
+/* final animation */
+#final {
+    animation:finalEntry 1.5s ease;
+}
+
+@keyframes finalEntry {
+    from { opacity:0; transform:scale(0.9); }
+    to { opacity:1; transform:scale(1); }
+}
+
+.hidden {display:none;}
+
+img {
+    width:200px;
+    border-radius:20px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="section active">
+    <h2>Use headphones for best experience 🎧</h2>
+    <button onclick="startApp()">Start ❤️</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="song1" preload="auto">
+<source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="song2" preload="auto">
+<source src="song2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Q1 -->
+<div id="q1" class="section hidden">
+<h2 class="typewriter">Do you love me?</h2>
+<button onclick="next('q2')">Yes 🤍</button>
+<button class="no" onmouseover="moveNo(this)">No</button>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="section hidden">
+<h2 class="typewriter">Will you forgive me?</h2>
+<button onclick="next('q3')">Yes my love 🤍</button>
+<button class="no">Poraa Edavaa</button>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="section hidden">
+<h2 class="typewriter">Will you wait for me?</h2>
+<button onclick="next('heartQ')">Ofcourse 🤍</button>
+<button class="no" onmouseover="moveNo(this)">No way</button>
+</div>
+
+<!-- HEART -->
+<div id="heartQ" class="section hidden">
+<h2 class="typewriter">Who is in my heart?</h2>
+<button onclick="openHeart()">Ofcourse me 🤍</button>
+<button onclick="openHeart()">You don't have a heart</button>
+</div>
+
+<!-- HEART REVEAL -->
+<div id="heartReveal" class="section hidden">
+<h1>🤍</h1>
+<h2>My heart is filled with only you… always 🤍</h2>
+<img src="yourimage.jpg">
+<br><br>
+<button onclick="playSecondSong(); next('final')">Continue ❤️</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="section hidden">
+<h1>I'm Sorry ❤️</h1>
+
+<p class="message">
+I know I hurt you… and I truly regret it 💔  
+I’m not perfect, but I want to become better for you 🤍  
+
+I promise I will change my bad behaviour and habits 💯  
+I will control my anger and become calm 🕊️  
+
+I want to be a man who gives you peace, not pain 💖  
+A man who understands you, respects you  
+
+I will become a one-woman man forever ❤️  
+Only you… always you  
+
+I will choose you every single day 🤍  
+No matter what happens  
+
+We will achieve everything we dreamed together ✨  
+All those talks… I remember  
+
+We will travel the world 🌍  
+Eat everything we love 🍕  
+
+Go for night rides 🌙  
+Smile at small moments  
+
+Temple dates instead of coffee dates 🛕  
+Peaceful… together  
+
+I will never take you for granted again 💞  
+I will protect your heart  
+
+I am changing… not just in words but in actions 💯  
+
+And I promise…  
+I will always choose you 🤍  
+No matter what ❤️  
+</p>
+</div>
+
+<script>
+
+// start app
+function startApp(){
+    document.getElementById("intro").classList.remove("active");
+    document.getElementById("intro").classList.add("hidden");
+
+    let q1 = document.getElementById("q1");
+    q1.classList.remove("hidden");
+    setTimeout(()=> q1.classList.add("active"),50);
+
+    let s1=document.getElementById("song1");
+    s1.play().catch(()=>{});
+}
+
+// navigation
+function next(id){
+    document.querySelectorAll(".section").forEach(s=>{
+        s.classList.remove("active");
+        s.classList.add("hidden");
+    });
+
+    let el=document.getElementById(id);
+    el.classList.remove("hidden");
+
+    setTimeout(()=>el.classList.add("active"),50);
+}
+
+// move no button
+function moveNo(btn){
+    btn.style.top=Math.random()*window.innerHeight+"px";
+    btn.style.left=Math.random()*window.innerWidth+"px";
+}
+
+// heart open
+function openHeart(){
+    next("heartReveal");
+    burstHearts();
+}
+
+// hearts
+function burstHearts(){
+    for(let i=0;i<20;i++){
+        let h=document.createElement("div");
+        h.innerHTML="💖";
+        h.className="heart";
+        h.style.left=Math.random()*100+"vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+
+// butterflies
+setInterval(()=>{
+    let b=document.createElement("div");
+    b.innerHTML="🦋";
+    b.className="butterfly";
+    b.style.left=Math.random()*100+"vw";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),8000);
+},1500);
+
+// music switch
+function playSecondSong(){
+    let s1=document.getElementById("song1");
+    let s2=document.getElementById("song2");
+
+    s2.volume=0;
+    s2.play().catch(()=>{});
+
+    let fadeOut=setInterval(()=>{
+        if(s1.volume>0.05){ s1.volume-=0.05; }
+        else { s1.pause(); clearInterval(fadeOut); }
+    },200);
+
+    let fadeIn=setInterval(()=>{
+        if(s2.volume<0.95){ s2.volume+=0.05; }
+        else { clearInterval(fadeIn); }
+    },200);
+}
+</script>
+
+</body>
+</html>
